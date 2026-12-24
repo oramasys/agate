@@ -139,7 +139,10 @@ def test_unattested_hardware_observation_is_derived_not_observed(policy):
 def test_collector_evidence_binds_the_observation_digest():
     """Collector evidence binds the observation digest."""
     observation = observation_for(next(iter(load_profile_store().profiles)))
-    clock = lambda: datetime(2026, 10, 11, tzinfo=timezone.utc)
+
+    def clock():
+        return datetime(2026, 10, 11, tzinfo=timezone.utc)
+
     evidence = FitEvidence.observed(
         observation, collector="local-hardware-collector", clock=clock
     )
